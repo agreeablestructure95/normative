@@ -50,7 +50,7 @@ export function App() {
     addEventListener("popstate", back);
     return () => removeEventListener("popstate", back);
   }, [run]);
-  useEffect(() => { document.title = entries[0] && page === "/" ? `${entries[0].q} | Request for Answers` : "Request for Answers: ask the RFCs"; }, [entries, page]);
+  useEffect(() => { document.title = entries[0] && page === "/" ? `${entries[0].q} | Normative` : "Normative: ask the RFCs"; }, [entries, page]);
 
   const go = (to: string) => (e: React.MouseEvent) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); history.pushState(null, "", to); setPage(to); if (to === "/") { setText(""); box.current?.focus(); } scrollTo(0, 0); };
   const submit = () => { box.current?.blur(); void run(text); };
@@ -58,8 +58,8 @@ export function App() {
   return (
     <div className="form">
       <header className="mast">
-        <a className="name" href="/" onClick={go("/")}>Request for Answers</a>
-        <nav><a href="/results" aria-current={page === "/results" ? "page" : undefined} onClick={go("/results")}>How accurate is it?</a><a href="https://github.com/agreeablestructure95/request-for-answers">Code</a></nav>
+        <a className="name" href="/" onClick={go("/")}>Normative</a>
+        <nav><a href="/results" aria-current={page === "/results" ? "page" : undefined} onClick={go("/results")}>How accurate is it?</a><a href="https://github.com/agreeablestructure95/normative">Code</a></nav>
       </header>
       {page === "/results" ? <Results /> : (
         <main>

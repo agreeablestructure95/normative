@@ -1,8 +1,8 @@
-# Request for Answers
+# Normative
 
 Ask how the internet works and get an answer from the documents that define it. It searches 772 RFCs in force today (HTTP, TLS, DNS, email and the rest), and every claim is quoted from the section that says so.
 
-![Request for Answers, on green-bar printer paper](docs/home.jpg)
+![Normative, on green-bar printer paper](docs/home.jpg)
 
 - **Quotes are checked.** A claim whose quote isn't in the RFC is dropped before you see it.
 - **It knows what has been replaced.** Ask about RFC 2616, section 14.9 and you get RFC 9111, section 5.2, and a note saying so.
