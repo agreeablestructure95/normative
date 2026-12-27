@@ -86,6 +86,7 @@ export function App() {
       )}
       <footer>
         <p>RFC text © IETF Trust and its authors, quoted unchanged. This isn't an IETF service. Read the full section before you build on an answer.</p>
+        <p>What happens to your question: it goes to Groq, which runs the language model, and the answer is kept for up to 30 days so asking again is instant. Your network address is used only to limit how many questions one visitor can ask. There are no accounts, cookies or trackers. Leave out anything private.</p>
       </footer>
     </div>
   );
