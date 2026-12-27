@@ -2,6 +2,8 @@
 
 Ask how the internet works and get an answer from the documents that define it. It searches 772 RFCs in force today (HTTP, TLS, DNS, email and the rest), and every claim is quoted from the section that says so.
 
+**[Ask it something](https://request-for-answers-six.vercel.app/)**
+
 ![Normative, on green-bar printer paper](docs/home.jpg)
 
 - **Quotes are checked.** A claim whose quote isn't in the RFC is dropped before you see it.
@@ -58,3 +60,5 @@ To rebuild the index and the model from scratch, run the files in `tools/` in th
 ## Licences
 
 Code: MIT. RFC text belongs to the IETF Trust and the authors, and is quoted unchanged. Question titles in `eval/questions.json` come from Stack Exchange under CC BY-SA, with a link to each. The model is a fine-tuned [snowflake-arctic-embed-s](https://huggingface.co/Snowflake/snowflake-arctic-embed-s) (Apache 2.0). This isn't an IETF service.
+
+Built by [Siddharth T. Selvan](https://agreeablestructure95.github.io/), with Claude as a coding assistant.
