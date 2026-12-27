@@ -55,7 +55,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const q = tidy(url.searchParams.get("q") ?? "");
   if (what !== "search" && what !== "answer") return send(404, { error: "There's nothing here." });
   if (q.length < 3 || q.length > 300) return send(400, { error: "Ask a question of 3 to 300 characters." });
-  const ip = String(req.headers["x-forwarded-for"] ?? req.socket?.remoteAddress ?? "").split(",")[0];
+  // Vercel sets this header itself, so a visitor can't make one up. One IPv6 connection owns a whole /64, so that counts as one visitor.
+  const from = String(req.headers["x-forwarded-for"] ?? req.socket?.remoteAddress ?? "").split(",")[0].trim(), ip = from.includes(":") ? from.split(":").slice(0, 4).join(":") : from;
   if (tooMany(`${ip} ${what}`)) return send(429, { error: "That's a lot of questions in a minute. Wait a moment, then ask again." });
   try {
     const found = await find(q);

@@ -36,16 +36,18 @@ export function App() {
     if (push) history.pushState(null, "", `/?q=${encodeURIComponent(q)}`);
     setPage("/");
     setEntries((l) => [{ id, q }, ...l.filter((e) => e.q !== q)].slice(0, 12));
-    const s = await ask("search", q);
+    // both at once: the answer doesn't need to wait for the sections to reach the browser and come back
+    const later = ask("answer", q), s = await ask("search", q);
     if (s.error) return patch(id, { error: s.error });
     patch(id, { found: s.data });
-    const a = await ask("answer", q);
+    const a = await later;
     if (a.data) patch(id, { answer: a.data });
     else patch(id, a.error === "busy" || a.error === "off" ? { off: a.error } : { off: "busy" });
   }, [patch]);
 
   useEffect(() => {
     if (wanted() && location.pathname === "/") void run(wanted(), false);
+    else void fetch("/api/ready").catch(() => null); // wakes a sleeping server while the question is being typed
     const back = () => { setPage(location.pathname); setText(wanted()); if (wanted()) void run(wanted(), false); };
     addEventListener("popstate", back);
     return () => removeEventListener("popstate", back);
