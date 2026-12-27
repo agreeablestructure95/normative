@@ -16,7 +16,8 @@ const EXAMPLES = [
 ];
 
 const ask = async (path: string, q: string) => {
-  const r = await fetch(`/api/${path}?q=${encodeURIComponent(q)}`).catch(() => null);
+  const r = await fetch(`/api/${path}?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(65_000) }).catch((e) => (e?.name === "TimeoutError" ? "late" : null));
+  if (r === "late") return { error: "The server is taking too long. Try again in a minute." };
   if (!r) return { error: "Can't reach the server. Check your connection and try again." };
   const d = await r.json().catch(() => ({ error: "The server sent something unreadable. Try again." }));
   return r.ok ? { data: d } : { error: String(d.error), status: r.status };

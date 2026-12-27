@@ -55,6 +55,8 @@ article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 660px);
 .wait::after { content: ""; display: inline-block; width: 0.62em; height: 1.05em; margin-left: 8px; translate: 0 0.2em; background: var(--ink); animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+@media (pointer: coarse) { .mast a, .examples a { display: inline-flex; align-items: center; min-height: 44px; } .examples a { padding: 0 0 12px; } .line button { min-height: 44px; } }
+
 /* answers come off the printer a line at a time */
 .claims, .none { animation: print 0.5s steps(10); }
 @keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
