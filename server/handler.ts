@@ -34,8 +34,8 @@ function find(q: string): Promise<Found> {
 
 // one visitor can't spend everyone's daily quota; a restart forgets, which is fine
 const seen = new Map<string, number[]>();
-function tooMany(ip: string, limit = 12) {
-  const now = Date.now(), times = (seen.get(ip) ?? []).filter((t) => now - t < 60_000);
+function tooMany(ip: string, limit = 12, per = 60_000) {
+  const now = Date.now(), times = (seen.get(ip) ?? []).filter((t) => now - t < per);
   times.push(now); seen.set(ip, times);
   if (seen.size > 5000) seen.clear();
   return times.length > limit;
@@ -58,6 +58,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   // Vercel sets this header itself, so a visitor can't make one up. One IPv6 connection owns a whole /64, so that counts as one visitor.
   const from = String(req.headers["x-forwarded-for"] ?? req.socket?.remoteAddress ?? "").split(",")[0].trim(), ip = from.includes(":") ? from.split(":").slice(0, 4).join(":") : from;
   if (tooMany(`${ip} ${what}`)) return send(429, { error: "That's a lot of questions in a minute. Wait a moment, then ask again." });
+  if (what === "answer" && tooMany(`${ip} day`, 80, 86_400_000)) return send(429, { error: "That's a day's worth of questions from one place. Search still works; answers are back tomorrow." });
   try {
     const found = await find(q);
     if (what === "search") return send(200, found, 86_400);
