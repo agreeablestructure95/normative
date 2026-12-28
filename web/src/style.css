@@ -122,3 +122,4 @@ strong { font-weight: 600; color: var(--ink); }
 .printout thead th { color: var(--soft); } .printout tr.best * { font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+h1, h2, h3 { text-wrap: balance; } .about, .claims p, .results p, .none { text-wrap: pretty; }
